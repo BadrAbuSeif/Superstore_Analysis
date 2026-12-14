@@ -24,6 +24,16 @@ monthly.plot(marker="o", ax=axes[0, 1], title="Sales by Month (all years)")
 category.plot(kind="bar", ax=axes[1, 0], title="Sales by Category")
 region.plot(kind="bar", ax=axes[1, 1], title="Sales by Region")
 
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+for ax in axes.flat:
+    ax.set_xlabel("")
+    ax.tick_params(axis="x", rotation=0)
+    ax.yaxis.set_major_formatter(lambda x, pos: f"{x / 1000:.0f}K")
+
+axes[0, 1].set_xticks(range(1, 13), months)
+
 plt.tight_layout()
 plt.savefig(folder / "sales_dashboard.png", dpi=150)
 plt.show()
